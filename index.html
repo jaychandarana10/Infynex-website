@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Infynex Technologies – Founder-Driven Software Studio</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-dark: #020617;
+      --bg-card: rgba(17, 24, 39, 0.6);
+      --border-color: rgba(255, 255, 255, 0.1);
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --accent-gradient: linear-gradient(135deg, #3b82f6 0%, #22c55e 100%);
+      --accent-blue: #3b82f6;
+      --accent-green: #22c55e;
+      --accent-yellow: #eab308;
+      --radius: 1rem;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: var(--bg-dark);
+      background-image: radial-gradient(circle at 50% 0%, #1e293b 0%, #020617 50%);
+      color: var(--text-main);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    a { text-decoration: none; color: inherit; transition: 0.3s; }
+    ul { list-style: none; }
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 1.5rem; }
+
+    /* BUTTONS */
+    .btn-gradient { background: var(--accent-gradient); border: none; padding: 0.75rem 1.8rem; border-radius: 50px; color: white; font-weight: 600; font-size: 0.95rem; cursor: pointer; display: inline-block; box-shadow: 0 4px 15px rgba(34, 197, 94, 0.2); transition: transform 0.2s; }
+    .btn-gradient:hover { transform: translateY(-2px); }
+    .btn-outline { background: transparent; border: 1px solid var(--border-color); padding: 0.75rem 1.8rem; border-radius: 50px; color: var(--text-muted); font-weight: 500; cursor: pointer; }
+    .btn-outline:hover { border-color: var(--accent-blue); color: white; }
+    
+    /* Instagram specific button style */
+    .btn-insta { background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%); color: white; border: none; }
+    .btn-insta:hover { opacity: 0.9; transform: translateY(-2px); }
+
+    .badge-pill { display: inline-block; padding: 0.35rem 1rem; border-radius: 50px; border: 1px solid var(--border-color); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 1px; color: var(--text-muted); margin-bottom: 1rem; }
+
+    /* HEADER */
+    header { position: sticky; top: 0; z-index: 1000; backdrop-filter: blur(16px); background: rgba(2, 6, 23, 0.7); border-bottom: 1px solid var(--border-color); padding: 1rem 0; }
+    .nav-flex { display: flex; justify-content: space-between; align-items: center; }
+    .logo-area { display: flex; align-items: center; gap: 0.8rem; }
+    
+    /* LOGO BOX */
+    .logo-container {
+        width: 45px; height: 45px;
+        border-radius: 12px;
+        background: white;
+        overflow: hidden;
+        display: flex; align-items: center; justify-content: center;
+    }
+    .logo-container img { width: 100%; height: 100%; object-fit: contain; }
+    
+    /* Backup Text Logo (Hidden by default) */
+    .backup-logo {
+        display: none; width: 100%; height: 100%;
+        color: #020617; font-weight: 900; font-size: 0.6rem;
+        align-items: center; justify-content: center; text-align: center;
+        line-height: 1;
+    }
+
+    .logo-text h3 { font-size: 1rem; font-weight: 700; line-height: 1.1; letter-spacing: 0.5px; }
+    .logo-text span { font-size: 0.65rem; color: var(--text-muted); text-transform: uppercase; }
+
+    .nav-links { display: flex; gap: 2rem; align-items: center; }
+    .nav-links a { color: var(--text-muted); font-size: 0.9rem; font-weight: 500; }
+    .nav-links a:hover { color: white; }
+    
+    /* HERO */
+    .hero { padding: 5rem 0; display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 3rem; align-items: center; }
+    .hero-content h1 { font-size: 3.2rem; line-height: 1.15; margin-bottom: 1.5rem; }
+    .hero-content h1 span { background: var(--accent-gradient); -webkit-background-clip: text; color: transparent; }
+    .hero-content p { color: var(--text-muted); font-size: 1.1rem; margin-bottom: 2rem; max-width: 550px; }
+    .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 2rem; }
+
+    /* SNAPSHOT CARD */
+    .snapshot-card { background: rgba(15, 23, 42, 0.6); border: 1px solid var(--border-color); border-radius: var(--radius); padding: 2rem; position: relative; }
+    .snapshot-label { position: absolute; top: -12px; left: 2rem; background: #020617; padding: 0 0.8rem; font-size: 0.85rem; color: var(--text-muted); }
+    .dots { position: absolute; top: 1.5rem; right: 1.5rem; display: flex; gap: 6px; }
+    .dot { width: 8px; height: 8px; border-radius: 50%; }
+    .grid-2x2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 1rem; }
+    .stat-item { background: rgba(30, 41, 59, 0.4); border: 1px solid var(--border-color); padding: 1.2rem; border-radius: 0.8rem; }
+    .stat-item strong { display: block; font-size: 0.95rem; margin-bottom: 0.4rem; color: white; }
+    .stat-item p { font-size: 0.8rem; color: var(--text-muted); line-height: 1.5; }
+
+    /* SERVICES */
+    .section-head { text-align: center; margin-bottom: 3.5rem; }
+    .section-head h2 { font-size: 2.5rem; margin: 0.5rem 0; }
+    .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem; }
+    .service-card { background: var(--bg-card); border: 1px solid var(--border-color); padding: 2rem; border-radius: var(--radius); transition: 0.3s; }
+    .service-card:hover { border-color: var(--accent-blue); transform: translateY(-5px); }
+    .icon-box { font-size: 1.5rem; margin-bottom: 1rem; }
+    .service-card h3 { font-size: 1.1rem; margin-bottom: 0.5rem; }
+    .service-card p { font-size: 0.9rem; color: var(--text-muted); margin-bottom: 1rem; }
+    .pill-tags span { font-size: 0.7rem; background: rgba(59,130,246,0.15); color: #93c5fd; padding: 4px 10px; border-radius: 20px; margin-right: 5px; }
+
+    /* PROJECTS */
+    .projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; }
+    .project-card { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: var(--radius); padding: 1.8rem; display: flex; flex-direction: column; transition: all 0.2s ease; position: relative; }
+    .project-card.clickable { cursor: pointer; }
+    .project-card.clickable:hover { border-color: var(--accent-green); transform: translateY(-5px); box-shadow: 0 10px 30px rgba(34, 197, 94, 0.15); }
+    .project-card:not(.clickable):hover { border-color: var(--border-color); background: rgba(17, 24, 39, 0.8); }
+    .card-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 1rem; }
+    .project-title { font-size: 1.1rem; font-weight: 600; line-height: 1.3; max-width: 70%; }
+    .status-badge { font-size: 0.7rem; padding: 4px 10px; border-radius: 20px; border: 1px solid var(--border-color); }
+    .live { color: var(--accent-green); border-color: rgba(34,197,94,0.3); background: rgba(34,197,94,0.1); }
+    .dev { color: var(--accent-yellow); border-color: rgba(234,179,8,0.3); background: rgba(234,179,8,0.1); }
+    .project-desc { font-size: 0.9rem; color: var(--text-muted); margin-bottom: 1.5rem; flex-grow: 1; }
+    .meta-row { font-size: 0.8rem; color: var(--text-muted); display: flex; gap: 1rem; }
+
+    /* ABOUT */
+    .about-split { display: grid; grid-template-columns: 1.2fr 1fr; gap: 2.5rem; }
+    .dark-panel { background: rgba(10, 15, 30, 0.5); border: 1px solid var(--border-color); border-radius: var(--radius); padding: 2rem; }
+    .panel-title { font-size: 1.1rem; margin-bottom: 1.5rem; border-bottom: 1px solid var(--border-color); padding-bottom: 0.8rem; }
+    .team-list p { margin-bottom: 1.2rem; font-size: 0.95rem; color: var(--text-muted); }
+    .team-list strong { color: white; font-weight: 600; }
+    .role-tag { font-size: 0.75rem; color: var(--accent-blue); text-transform: uppercase; margin-left: 5px; }
+    .process-step { display: flex; gap: 1rem; margin-bottom: 1.2rem; }
+    .step-num { min-width: 24px; height: 24px; background: var(--accent-blue); color: white; font-size: 0.8rem; font-weight: bold; border-radius: 4px; display: flex; align-items: center; justify-content: center; margin-top: 2px; }
+    .step-text { font-size: 0.9rem; color: var(--text-muted); }
+
+    /* CONTACT */
+    .contact-split { display: grid; grid-template-columns: 1fr 1.2fr; gap: 3rem; align-items: start; }
+    .contact-info-box { padding: 2rem; background: var(--bg-card); border-radius: var(--radius); border: 1px solid var(--border-color); }
+    .contact-info-box li { margin-bottom: 0.8rem; color: var(--text-muted); font-size: 0.9rem; }
+    .contact-info-box strong { color: white; }
+    .contact-form { padding: 2rem; background: var(--bg-card); border-radius: var(--radius); border: 1px solid var(--border-color); }
+    .form-group { margin-bottom: 1.2rem; }
+    .form-group label { display: block; font-size: 0.85rem; margin-bottom: 0.5rem; color: var(--text-muted); }
+    .form-control { width: 100%; padding: 0.9rem; border-radius: 8px; background: rgba(2, 6, 23, 0.6); border: 1px solid var(--border-color); color: white; font-family: inherit; font-size: 0.9rem; }
+    .form-control:focus { outline: none; border-color: var(--accent-blue); }
+
+    /* FLOATERS */
+    .whatsapp-float { position: fixed; bottom: 30px; left: 30px; width: 60px; height: 60px; background: #25D366; border-radius: 50%; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 15px rgba(0,0,0,0.4); z-index: 999; cursor: pointer; transition: 0.3s; }
+    .whatsapp-float:hover { transform: scale(1.1); }
+    .whatsapp-float svg { width: 32px; height: 32px; fill: white; }
+
+    @media (max-width: 900px) { .hero, .about-split, .contact-split { grid-template-columns: 1fr; } .nav-links { display: none; } .hero-content h1 { font-size: 2.5rem; } .snapshot-card { order: -1; } }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container nav-flex">
+      <div class="logo-area">
+        <div class="logo-container">
+          <img src="logo.jpeg" alt="Infynex Logo" onerror="this.style.display='none'; document.querySelector('.backup-logo').style.display='flex'">
+          <div class="backup-logo">INFYNEX<br>TECH</div>
+        </div>
+        <div class="logo-text">
+          <h3>INFYNEX TECHNOLOGIES</h3>
+          <span>Chandarana Group of Industries</span>
+        </div>
+      </div>
+      <nav class="nav-links">
+        <a href="#home">Home</a>
+        <a href="#services">Services</a>
+        <a href="#projects">Projects</a>
+        <a href="#about">About</a>
+        <a href="#contact" class="btn-gradient" style="padding: 0.5rem 1.5rem; font-size: 0.85rem;">Let's Talk</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="container hero" id="home">
+    <div class="hero-content">
+      <div class="badge-pill" style="border-color: rgba(59,130,246,0.3); color:#93c5fd;">End-to-end software studio</div>
+      <div class="badge-pill">Built for Business</div>
+      <h1>Building <span>clean & practical</span> software for real businesses.</h1>
+      
+      <p>Infynex Technologies is a software and IT solutions company founded by <strong>Jay Chandarana</strong> (Founder) and led by <strong>Akshat Jethva</strong> (CEO). We focus on websites, custom apps, and automation that actually help businesses run better.</p>
+      
+      <div class="hero-actions">
+        <button onclick="window.open('https://wa.me/919967904671')" class="btn-gradient">Chat on WhatsApp &rarr;</button>
+        <button onclick="window.open('https://www.instagram.com/infynextechnologies?igsh=dm5idm91dHVnNGs3')" class="btn-outline btn-insta">Instagram 📸</button>
+      </div>
+      <div style="font-size:0.8rem; color:var(--text-muted); margin-top:1rem;">
+        <span style="margin-right:15px">🧑‍💻 Dedicated tech team</span>
+        <span>🚗 Experience with Auto, F&B, Spiritual brands</span>
+      </div>
+    </div>
+
+    <div class="snapshot-card">
+      <div class="snapshot-label">Infynex Snapshot</div>
+      <div class="dots"><div class="dot" style="background:#22c55e"></div><div class="dot" style="background:#eab308"></div><div class="dot" style="background:#ef4444"></div></div>
+      <div class="grid-2x2">
+        <div class="stat-item"><strong>Business-first approach</strong><p>We start with your process, problems & customers, then design software.</p></div>
+        <div class="stat-item"><strong>Leadership</strong><p>Jay leads product & tech architecture. Akshat leads business strategy & UX.</p></div>
+        <div class="stat-item"><strong>4+ Live projects</strong><p>Covering car comparison, food, spiritual and fashion segments.</p></div>
+        <div class="stat-item"><strong>100% Practical</strong><p>No over-engineering. Only features that move business forward.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="container" id="services" style="padding: 4rem 1.5rem;">
+    <div class="section-head"><span class="badge-pill">What We Do</span><h2>Services at Infynex Technologies</h2><p style="color:var(--text-muted)">From simple websites to full management systems.</p></div>
+    <div class="services-grid">
+      <div class="service-card"><div class="icon-box">🌐</div><h3>Websites & Portals</h3><p>Fast, responsive and clean websites for businesses, brands and communities.</p><div class="pill-tags"><span>Landing Pages</span><span>Corporate</span></div></div>
+      <div class="service-card"><div class="icon-box">📱</div><h3>Web & Mobile Apps</h3><p>Custom applications for comparison, booking, catalogues or internal workflows.</p><div class="pill-tags"><span>React</span><span>Hybrid Apps</span><span>Admin Panels</span></div></div>
+      <div class="service-card"><div class="icon-box">📊</div><h3>Management & Dashboards</h3><p>Small CRM-style tools and dashboards tailored for your process and data.</p><div class="pill-tags"><span>Automation</span><span>Reports</span></div></div>
+      <div class="service-card"><div class="icon-box">🤝</div><h3>Tech Partner for SMEs</h3><p>Ongoing support, new features and improvements for your existing products.</p><div class="pill-tags"><span>Maintenance</span><span>Consulting</span></div></div>
+    </div>
+  </section>
+
+  <section class="container" id="projects" style="padding-bottom: 5rem;">
+    <div class="section-head"><span class="badge-pill">Selected Work</span><h2>Projects by Infynex</h2><p style="color:var(--text-muted)">A quick look at some of the products we've built or are building.</p></div>
+    <div class="projects-grid">
+      <div class="project-card clickable" onclick="window.open('https://refacebuildcon.netlify.app/', '_blank')">
+        <div class="card-top"><div class="project-title">Reface Buildcon</div><span class="status-badge live">● Live Site</span></div>
+        <p class="project-desc">High-end corporate website showcasing large-scale construction projects and infrastructure excellence.</p>
+        <div class="meta-row"><span>Construction</span><span>Corporate Web</span></div>
+      </div>
+      <div class="project-card clickable" onclick="window.open('https://rajfarsan.netlify.app', '_blank')">
+        <div class="card-top"><div class="project-title">Raj Farsan Factory</div><span class="status-badge live">● Live Site</span></div>
+        <p class="project-desc">Single-page catalog for a Farsan factory with 60+ items and direct WhatsApp ordering system.</p>
+        <div class="meta-row"><span>F&B / FMCG</span><span>Ordering System</span></div>
+      </div>
+      <div class="project-card">
+        <div class="card-top"><div class="project-title">Motoren Klaro</div><span class="status-badge dev">In Development</span></div>
+        <p class="project-desc">Detailed car comparison portal for Navneet Motors (Andheri) sales teams.</p>
+        <div class="meta-row"><span>Automotive</span><span>Internal Tool</span></div>
+      </div>
+      <div class="project-card">
+        <div class="card-top"><div class="project-title">Apricot Foods</div><span class="status-badge dev">In Development</span></div>
+        <p class="project-desc">Supply chain and product catalog management system for global food distribution.</p>
+        <div class="meta-row"><span>Export / FMCG</span><span>Web Platform</span></div>
+      </div>
+      <div class="project-card">
+        <div class="card-top"><div class="project-title">Divine Light Awaking</div><span class="status-badge dev">In Development</span></div>
+        <p class="project-desc">Spiritual and meditation-focused website sharing sessions, events and content for inner growth.</p>
+        <div class="meta-row"><span>Wellness</span><span>Community Site</span></div>
+      </div>
+      <div class="project-card">
+        <div class="card-top"><div class="project-title">Vastra Mitra</div><span class="status-badge dev">Mobile App</span></div>
+        <p class="project-desc">Mobile-first concept for managing outfits and wardrobe suggestions for fashion users.</p>
+        <div class="meta-row"><span>Fashion</span><span>Hybrid App</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="container" id="about" style="padding-bottom: 5rem;">
+    <div class="section-head"><span class="badge-pill">About Infynex</span><h2>Leadership & Team</h2><p style="color:var(--text-muted)">Part of Chandarana Group of Industries, built by a young and energetic team.</p></div>
+    <div class="about-split">
+      <div class="dark-panel">
+        <h3 class="panel-title">Leadership</h3>
+        <div class="team-list">
+          <p><strong>Jay Chandarana</strong> <span class="role-tag">Founder & Owner</span><br>Product & Tech Lead. Focuses on architecture and clean code.</p>
+          <p><strong>Akshat Jethva</strong> <span class="role-tag">CEO</span><br>Experience Lead. Focuses on client business, flows and UX.</p>
+          <hr style="border:0; border-top:1px solid var(--border-color); margin: 1rem 0;">
+          <p><strong>Rihan Padhiar</strong> <span class="role-tag">Managing Director</span><br>Overseeing organizational workflow and management.</p>
+          <p><strong>Rudra Gohil</strong> <span class="role-tag">CMO</span><br>Chief Marketing Officer leading brand strategy.</p>
+          <p><strong>Rudra Trivedi</strong> <span class="role-tag">Technical Head</span><br>Lead engineer ensuring code quality.</p>
+          <p style="font-size:0.8rem; margin-top:1rem; opacity:0.7"><em>+ A growing team of talented employees & interns.</em></p>
+        </div>
+      </div>
+      <div class="dark-panel">
+        <h3 class="panel-title">How we work with clients</h3>
+        <div class="process-step"><div class="step-num">1</div><div class="step-text">Understand your current process and what is actually painful or slow.</div></div>
+        <div class="process-step"><div class="step-num">2</div><div class="step-text">Suggest a simple V1 (MVP) that can be shipped in weeks, not months.</div></div>
+        <div class="process-step"><div class="step-num">3</div><div class="step-text">Build in small phases so you can start using the system early.</div></div>
+        <div class="process-step"><div class="step-num">4</div><div class="step-text">Iterate based on your real team feedback – not just assumptions.</div></div>
+        <div class="process-step"><div class="step-num">5</div><div class="step-text">Offer ongoing support, small tweaks and documentation as product grows.</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="container" id="contact" style="padding-bottom: 6rem;">
+    <div class="section-head"><span class="badge-pill">Start a project</span><h2>Let's build something useful</h2><p style="color:var(--text-muted)">Share a bit about your idea or problem – we’ll reply on WhatsApp with a simple plan.</p></div>
+    <div class="contact-split">
+      <div class="contact-info-box">
+        <h3 style="margin-bottom:1rem;">Company details</h3>
+        <ul><li><strong>Company:</strong> Infynex Technologies</li><li><strong>Group:</strong> Chandarana Group of Industries (CGI)</li><li><strong>Founder:</strong> Jay Chandarana | <strong>CEO:</strong> Akshat Jethva</li><li><strong>Location:</strong> Mumbai, India</li><li><strong>WhatsApp:</strong> +91 99679 04671</li></ul>
+        <div style="margin-top:2rem;">
+            <button onclick="window.open('https://wa.me/919967904671')" class="btn-outline" style="margin-bottom:10px;">💬 Chat on WhatsApp</button>
+            <button onclick="window.open('https://www.instagram.com/infynextechnologies?igsh=dm5idm91dHVnNGs3')" class="btn-outline btn-insta">📸 Follow on Instagram</button>
+        </div>
+        <p style="font-size:0.8rem; color:var(--text-muted); margin-top:1.5rem;">Prefer a call? Just send “Hi” on WhatsApp and we’ll call you back.</p>
+      </div>
+      <div class="contact-form">
+        <h3 style="margin-bottom:1.5rem;">Quick enquiry form (WhatsApp)</h3>
+        <form id="waForm">
+          <div class="form-group"><label>Name</label><input type="text" id="waName" class="form-control" placeholder="Your name" required></div>
+          <div class="form-group"><label>Email (Optional)</label><input type="email" id="waEmail" class="form-control" placeholder="you@example.com"></div>
+          <div class="form-group"><label>Project / Requirement</label><textarea id="waMsg" class="form-control" rows="4" placeholder="Briefly share what you want to build..." required></textarea></div>
+          <button type="submit" class="btn-gradient" style="width:100%">Send on WhatsApp</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <footer style="border-top:1px solid var(--border-color); padding: 2rem 0; text-align: center; font-size: 0.85rem; color: var(--text-muted);"><div class="container"><p>&copy; 2025 Infynex Technologies. A Chandarana Group Company. All rights reserved.</p></div></footer>
+  <div class="whatsapp-float" onclick="window.open('https://wa.me/919967904671', '_blank')"><svg viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg></div>
+  <script>
+    document.getElementById('waForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const name = document.getElementById('waName').value;
+      const email = document.getElementById('waEmail').value;
+      const msg = document.getElementById('waMsg').value;
+      const text = `*New Enquiry via Website*%0A%0A*Name:* ${name}%0A*Email:* ${email || 'N/A'}%0A*Request:* ${msg}`;
+      const url = `https://wa.me/919967904671?text=${text}`;
+      window.open(url, '_blank');
+    });
+  </script>
+</body>
+</html>
